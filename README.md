@@ -99,10 +99,10 @@ You may issue pull requests to this repository to add your own private use area 
 * Please limit the number of changed files in a pull request to two or three files at most. The more files there are the harder it is to review the pull request.
 * Inclusion in this repository does not indicate endorsement or inclusion in any registry maintained elsewhere. **This is not the place to propose new scripts or characters for CSUR, UCSUR, MUFI, SMuFL, or any other private use area agreement.** If that is your goal, please contact the maintainers of the respective registry. For UCSUR, please look for the About link at the bottom of the page.
 * Do not submit new data files without any character data. If you don't know how you're going to use your block of code points, it's not ready to be in a public repository. Do not speculate about future usage of code space; just because there is a data file for Tengwar Presentation Forms at FE000..FE07F does not mean there will ever be a "Cirth Presentation Forms" at FE080..FE0FF.
-* Do not include a `@substring` line in any new data files. This directive and the syntax for `blocks.py` and `unicodedata.py` which uses it is deprecated.
+* Do not include a `@substring` line in any new data files. This directive and the syntax for `puadata.py` which uses it is deprecated.
 
 ## Generating OpenType Feature Files for Sitelen Pona Fonts
-The tool `sitelenpana.py` produces OpenType feature files (.fea files) for supporting the constructed script Sitelen Pona. It takes two input files (a FontForge or BitsNPicas source file and a text file containing information about the Sitelen Pona characters in the font) and produces two feature files (one which converts ASCII characters to Sitelen Pona characters and one which does not). For example:
+The tool `sitelenpana.py` produces OpenType feature files (.fea files) for supporting the constructed script Sitelen Pona. It takes two input files (a FontForge or Bits'n'Picas source file and a text file containing information about the Sitelen Pona characters in the font) and produces two feature files (one which converts ASCII characters to Sitelen Pona characters and one which does not). For example:
 
     python tools/sitelenpana.py -f nasin-sitelen-mi.sfd -i nimi.txt -a with-ascii-subs.fea -o without-ascii-subs.fea
 
