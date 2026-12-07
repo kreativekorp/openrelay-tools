@@ -433,6 +433,8 @@ def writeJoinerFeatures(filename, joiners, nimi):
 		f.write('} liga;\n')
 
 def main(args):
+	print('The sitelenpona.py tool is deprecated and will be removed in the future.', file=sys.stderr)
+	print('Instead use the sitelenpana.py tool with a unified input file.', file=sys.stderr)
 	# Default arguments
 	asukiSrc = 'asuki.txt'
 	asukiOut = 'asuki.fea'

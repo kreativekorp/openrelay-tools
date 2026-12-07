@@ -63,6 +63,8 @@ class DataParser:
 				elif arg == '-f' and args:
 					self.files.append(args.pop(0))
 				elif arg == '-s' and args:
+					print('The -s option is deprecated and will be removed in the future.', file=sys.stderr)
+					print('Instead use long options (e.g. --tengwar --cirth --klingon).', file=sys.stderr)
 					self.superstring += args.pop(0)
 				else:
 					self.flags.append(arg)
@@ -72,6 +74,8 @@ class DataParser:
 				elif '-' in arg:
 					self.flags.append(arg)
 				else:
+					print('Superstring arguments are deprecated and will be removed in the future.', file=sys.stderr)
+					print('Instead use long options (e.g. --tengwar --cirth --klingon).', file=sys.stderr)
 					self.superstring += arg
 
 	def processFile(self, file, matchesFile):
