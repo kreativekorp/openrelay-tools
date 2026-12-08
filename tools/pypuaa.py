@@ -1153,6 +1153,34 @@ class BlocksCodec(PuaaCodec):
 		for entry in blocks.entries:
 			print(u'%s; %s' % (joinRange(entry), entry.propertyValue(entry.firstCodePoint)), file=f)
 
+class CaseFoldingCodec(PuaaCodec):
+	def __init__(self):
+		PuaaCodec.__init__(self, 'CaseFolding.txt', ['Case_Folding'])
+
+	def compile(self, puaa, f):
+		caseFolding = puaa.subtable('Case_Folding', True)
+		for line in f:
+			fields = splitLine(line)
+			if fields is None or len(fields) < 3:
+				continue
+			try:
+				fcp, lcp = splitRange(fields[0])
+				status = fields[1].strip()
+				cf = [int(word, 16) for word in re.split('\\s+', fields[2].strip())]
+				if cf:
+					caseFolding.entries.append(CaseMappingEntry(fcp, lcp, cf, status))
+			except:
+				pass
+
+	def decompile(self, puaa, f):
+		caseFolding = puaa.subtable('Case_Folding', False)
+		if caseFolding is None or not caseFolding.entries:
+			return
+		for entry in caseFolding.entries:
+			value = entry.propertyValue(entry.firstCodePoint).split(';', 1)
+			status = value[1].strip() if len(value) > 1 else 'C'
+			print(u'%s; %s; %s;' % (joinRange(entry), status, value[0].strip()), file=f)
+
 class CompositionExclusionsCodec(PuaaCodec):
 	def __init__(self):
 		PuaaCodec.__init__(self, 'CompositionExclusions.txt', ['Composition_Exclusion'])
@@ -1761,6 +1789,7 @@ class UnihanNumericValuesCodec(PuaaUnihanCodec):
 			'kAccountingNumeric', #
 			'kOtherNumeric',      #
 			'kPrimaryNumeric',    #
+			'kTayNumeric',        # added in Unicode 17.0
 			'kVietnameseNumeric', # added in Unicode 15.1
 			'kZhuangNumeric',     # added in Unicode 15.1
 		])
@@ -1815,6 +1844,7 @@ class UnihanReadingsCodec(PuaaUnihanCodec):
 		PuaaUnihanCodec.__init__(self, 'Unihan_Readings.txt', [
 			'kCantonese',         #
 			'kDefinition',        #
+			'kFanqie',            # added in Unicode 16.0
 			'kHangul',            # added in Unicode 5.0
 			'kHanyuPinlu',        #
 			'kHanyuPinyin',       # added in Unicode 5.2
@@ -1828,11 +1858,14 @@ class UnihanReadingsCodec(PuaaUnihanCodec):
 			'kTGHZ2013',          # added in Unicode 13.0
 			'kVietnamese',        #
 			'kXHC1983',           # added in Unicode 5.1
+			'kZhuang',            # added in Unicode 16.0
 		])
 
 class UnihanVariantsCodec(PuaaUnihanCodec):
 	def __init__(self):
 		PuaaUnihanCodec.__init__(self, 'Unihan_Variants.txt', [
+			'kJapaneseNewVariant',         # added in Unicode 18.0
+			'kJapaneseOldVariant',         # added in Unicode 18.0
 			'kSemanticVariant',            #
 			'kSimplifiedVariant',          #
 			'kSpecializedSemanticVariant', #
@@ -1860,6 +1893,7 @@ CODECS = [
 	BidiBracketsCodec(),
 	BidiMirroringCodec(),
 	BlocksCodec(),
+	CaseFoldingCodec(),
 	CompositionExclusionsCodec(),
 	DerivedAgeCodec(),
 	EastAsianWidthCodec(),
